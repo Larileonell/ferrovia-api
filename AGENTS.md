@@ -19,12 +19,22 @@ API ferroviária: pátio, inspeção e programação de carga. Java 21, Spring B
 - Migrations: nunca edite uma já aplicada; crie V<n>__descricao.sql.
 - Testes: JUnit 5, um comportamento por teste, nome do teste descreve o comportamento.
 
-## Git e PR
-- Branch a partir de develop: feat/..., fix/..., docs/...
-- Conventional Commits. PR pequena, CI verde, squash.
-- Nada faz merge sozinho: quem decide é a pessoa que revisa.
+
 
 ## Não faça
 - Não altere migrations aplicadas.
 - Não adicione dependência sem justificar no PR.
 - Não coloque segredos no código nem dados pessoais em logs.
+
+## Git e PR (Git Flow)
+- feature/FER-x-descricao a partir da develop; PR para develop com squash.
+- release/x.y.0 a partir da develop; PR para main + tag vX.Y.0; depois main → develop.
+- hotfix/x.y.z a partir da main; PR para main + tag; depois main → develop.
+- Commit: Conventional Commits com a chave do Jira, ex.: feat(patio): FER-12 cadastra pátios.
+- Nada faz merge sem code review aprovado.
+
+
+## Rodar localmente
+1. `cp .env.example .env` e defina `POSTGRES_PASSWORD`.
+2. Docker ligado → `./mvnw spring-boot:run`
+3. Testes: `./mvnw verify`
